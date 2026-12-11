@@ -1,4 +1,4 @@
-var CACHE = 'wasfat-hob-v1';
+var CACHE = 'wasfat-hob-v2';
 var SHELL = [
   './',
   'index.html',

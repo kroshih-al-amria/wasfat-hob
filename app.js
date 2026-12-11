@@ -104,7 +104,7 @@
     var out = '';
     if (r.prep) out += '<span class="chip">وقت التحضير <b>' + esc(r.prep) + '</b></span>';
     if (r.cook) out += '<span class="chip">وقت الطهي <b>' + esc(r.cook) + '</b></span>';
-    if (r.servings) out += '<span class="chip">يكفي <b>' + esc(r.servings) + '</b></span>';
+    if (r.servings) out += '<span class="chip chip-servings"><b>' + esc(r.servings) + '</b></span>';
     if (getStory(r.id)) out += '<span class="chip chip-story">فيها حكاية</span>';
     return out ? '<div class="meta">' + out + '</div>' : '';
   }

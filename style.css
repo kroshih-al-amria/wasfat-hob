@@ -80,6 +80,36 @@ a { color: inherit; }
 .hero-title { margin: 0; font-family: var(--display); font-size: 26px; font-weight: 400; line-height: 1.25; }
 .hero-desc { margin: 8px 0 0; font-size: 13.5px; line-height: 1.65; color: var(--ink-2); }
 
+/* ---------- search ---------- */
+.search { position: relative; margin: 0 0 14px; }
+.search-ic {
+  position: absolute;
+  inset-inline-start: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 18px;
+  height: 18px;
+  color: var(--ink-3);
+  pointer-events: none;
+}
+.search input {
+  width: 100%;
+  padding: 12px 14px;
+  padding-inline-start: 40px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14.5px;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.search input::placeholder { color: var(--ink-3); }
+.search input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.search input::-webkit-search-decoration,
+.search input::-webkit-search-cancel-button { -webkit-appearance: none; }
+
 /* ---------- recipe list ---------- */
 .list { display: flex; flex-direction: column; gap: 10px; }
 .rcard {

@@ -9,6 +9,7 @@
   var tabbar = document.getElementById('tabbar');
 
   var storyEditing = null; // id of the recipe whose story is being edited
+  var searchQuery = ''; // نص البحث في قايمة الوصفات
 
   /* ---------------- data ---------------- */
 
@@ -117,13 +118,74 @@
       '</a>';
   }
 
+  /* ---------------- search ---------------- */
+
+  function normSearch(text) {
+    return String(text === undefined || text === null ? '' : text)
+      .replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g, '')
+      .replace(/[\u0623\u0625\u0622\u0671]/g, '\u0627')
+      .replace(/\u0649/g, '\u064A')
+      .replace(/\u0624/g, '\u0648')
+      .replace(/\u0626/g, '\u064A')
+      .replace(/\u0629/g, '\u0647')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .toLowerCase();
+  }
+
+  function searchText(r) {
+    var parts = [r.name, r.tag];
+    (r.groups || []).forEach(function (group) {
+      if (group && group.title) parts.push(group.title);
+      parts = parts.concat((group && group.items) || []);
+    });
+    parts = parts.concat(r.steps || []).concat(r.tips || []).concat(r.note || []).concat(r.outro || []);
+    return normSearch(parts.join(' | '));
+  }
+
+  function matchesQuery(r, query) {
+    var words = normSearch(query).split(' ').filter(Boolean);
+    if (!words.length) return true;
+    var hay = searchText(r);
+    for (var i = 0; i < words.length; i++) {
+      if (hay.indexOf(words[i]) === -1) return false;
+    }
+    return true;
+  }
+
+  function searchBoxHtml() {
+    return '<div class="search">' +
+      '<svg class="search-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.6"/><path d="M15.8 15.8 20 20"/></svg>' +
+      '<input id="searchInput" type="search" autocomplete="off" placeholder="دوّري على وصفة…" aria-label="بحث في الوصفات" value="' + esc(searchQuery) + '">' +
+      '</div>';
+  }
+
+  function listHtml(list, query) {
+    if (!list.length) {
+      return '<div class="empty"><h2 class="empty-title">مفيش نتايج</h2>' +
+        '<p class="empty-text">مفيش وصفة فيها «' + esc(query) + '». جرّبي كلمة تانية.</p></div>';
+    }
+    return '<div class="list">' + list.map(recipeCard).join('') + '</div>';
+  }
+
+  function bindSearch() {
+    var input = document.getElementById('searchInput');
+    var wrap = document.getElementById('listWrap');
+    if (!input || !wrap) return;
+    input.addEventListener('input', function () {
+      searchQuery = input.value;
+      var mine = recipesFor('mine');
+      wrap.innerHTML = listHtml(mine.filter(function (r) { return matchesQuery(r, searchQuery); }), searchQuery);
+    });
+  }
+
   /* ---------------- screens ---------------- */
 
   function homeScreen() {
     var mine = recipesFor('mine');
-    var cards = mine.length
-      ? '<div class="list">' + mine.map(recipeCard).join('') + '</div>'
-      : '<div class="empty"><h2 class="empty-title">لسه مفيش وصفات</h2><p class="empty-text">ابدئي بأول وصفة من زرار «إضافة وصفة» تحت.</p></div>';
+    var cards = !mine.length
+      ? '<div class="empty"><h2 class="empty-title">لسه مفيش وصفات</h2><p class="empty-text">ابدئي بأول وصفة من زرار «إضافة وصفة» تحت.</p></div>'
+      : searchBoxHtml() + '<div id="listWrap">' + listHtml(mine.filter(function (r) { return matchesQuery(r, searchQuery); }), searchQuery) + '</div>';
     return '<div class="screen">' +
       '<div class="hero">' +
       '<p class="hero-kicker">مطبخ البيت</p>' +
@@ -433,7 +495,7 @@
     else if (r.name === 'jam3') { renderTabs('jam3'); root.innerHTML = jam3Screen(); }
     else if (r.name === 'add') { renderTabs('add'); root.innerHTML = addScreen(null); }
     else if (r.name === 'edit') { renderTabs('add'); root.innerHTML = addScreen(r.id); var f = document.getElementById('recipeForm'); if (f) f.dataset.editId = r.id; }
-    else { renderTabs('home'); root.innerHTML = homeScreen(); }
+    else { renderTabs('home'); root.innerHTML = homeScreen(); bindSearch(); }
     root.scrollTop = 0;
   }
 

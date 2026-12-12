@@ -180,6 +180,23 @@
       '</section>';
   }
 
+  function notesCard(r) {
+    if (Array.isArray(r.note)) {
+      if (!r.note.length) return '';
+      return '<section class="card">' + r.note.map(function (p) {
+        return '<p class="prose">' + esc(p) + '</p>';
+      }).join('') + '</section>';
+    }
+    return r.note ? '<section class="card"><p class="note">' + esc(r.note) + '</p></section>' : '';
+  }
+
+  function textCard(paras) {
+    if (!Array.isArray(paras) || !paras.length) return '';
+    return '<section class="card">' + paras.map(function (p) {
+      return '<p class="prose">' + nl2br(p) + '</p>';
+    }).join('') + '</section>';
+  }
+
   function recipeScreen(id) {
     var r = findRecipe(id);
     if (!r) {
@@ -200,9 +217,9 @@
       }).join('') + '</ul>';
     });
 
-    var steps = (r.steps || []).map(function (step) { return '<li>' + esc(step) + '</li>'; }).join('');
+    var steps = (r.steps || []).map(function (step) { return '<li>' + esc(step).replace(/\n/g, '<br>') + '</li>'; }).join('');
     var tips = (r.tips || []).length
-      ? '<section class="card"><h2 class="card-head"><span class="dot"></span>ملاحظات من المطبخ</h2><ul class="tips">' +
+      ? '<section class="card"><h2 class="card-head"><span class="dot"></span>' + esc(r.tipsTitle || 'ملاحظات من المطبخ') + '</h2><ul class="tips">' +
         r.tips.map(function (tip) { return '<li>' + esc(tip) + '</li>'; }).join('') + '</ul></section>'
       : '';
 
@@ -216,10 +233,11 @@
       '<h1 class="detail-title">' + esc(r.name) + '</h1>' +
       (r.tag ? '<p class="detail-tag">' + esc(r.tag) + '</p>' : '') +
       (metaChips(r) ? metaChips(r) : '') +
-      (r.note ? '<section class="card"><p class="note">' + esc(r.note) + '</p></section>' : '') +
-      '<section class="card"><h2 class="card-head"><span class="dot"></span>المقادير</h2>' + ingredients + '</section>' +
-      '<section class="card"><h2 class="card-head"><span class="dot"></span>الخطوات</h2><ol class="steps">' + steps + '</ol></section>' +
+      notesCard(r) +
+      '<section class="card"><h2 class="card-head"><span class="dot"></span>' + esc(r.ingTitle || 'المقادير') + '</h2>' + ingredients + '</section>' +
+      '<section class="card"><h2 class="card-head"><span class="dot"></span>' + esc(r.stepsTitle || 'الخطوات') + '</h2><ol class="steps">' + steps + '</ol></section>' +
       tips +
+      textCard(r.outro) +
       storyBlock(r) +
       actions +
       '</div>';

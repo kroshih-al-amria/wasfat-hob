@@ -196,6 +196,13 @@ a { color: inherit; }
   font-size: 13px;
   line-height: 1.7;
 }
+.prose {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.9;
+  color: var(--ink-2);
+}
+.prose + .prose { margin-top: 12px; }
 .tips { margin: 0; padding: 0; list-style: none; }
 .tips li { position: relative; padding: 4px 14px 4px 0; font-size: 13.5px; line-height: 1.7; color: var(--ink-2); }
 .tips li:before { content: "—"; position: absolute; inset-inline-start: 0; color: var(--ink-3); }

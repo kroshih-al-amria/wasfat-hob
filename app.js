@@ -234,8 +234,8 @@
       (r.tag ? '<p class="detail-tag">' + esc(r.tag) + '</p>' : '') +
       (metaChips(r) ? metaChips(r) : '') +
       notesCard(r) +
-      '<section class="card"><h2 class="card-head"><span class="dot"></span>' + esc(r.ingTitle || 'المقادير') + '</h2>' + ingredients + '</section>' +
-      '<section class="card"><h2 class="card-head"><span class="dot"></span>' + esc(r.stepsTitle || 'الخطوات') + '</h2><ol class="steps">' + steps + '</ol></section>' +
+      (ingredients ? '<section class="card"><h2 class="card-head"><span class="dot"></span>' + esc(r.ingTitle || 'المقادير') + '</h2>' + ingredients + '</section>' : '') +
+      (steps ? '<section class="card"><h2 class="card-head"><span class="dot"></span>' + esc(r.stepsTitle || 'الخطوات') + '</h2><ol class="steps">' + steps + '</ol></section>' : '') +
       tips +
       textCard(r.outro) +
       storyBlock(r) +

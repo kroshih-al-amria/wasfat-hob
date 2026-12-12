@@ -112,6 +112,7 @@
 
   function recipeCard(r) {
     return '<a class="rcard" href="#/r/' + encodeURIComponent(r.id) + '">' +
+      (r.image ? '<img class="rcard-img" src="' + esc(r.image) + '" alt="" loading="lazy">' : '') +
       '<div class="rcard-top"><h2 class="rcard-name">' + esc(r.name) + '</h2><span class="rcard-arrow">‹</span></div>' +
       (r.tag ? '<p class="rcard-tag">' + esc(r.tag) + '</p>' : '') +
       metaChips(r) +
@@ -295,6 +296,7 @@
       '<h1 class="detail-title">' + esc(r.name) + '</h1>' +
       (r.tag ? '<p class="detail-tag">' + esc(r.tag) + '</p>' : '') +
       (metaChips(r) ? metaChips(r) : '') +
+      (r.image ? '<img class="detail-img" src="' + esc(r.image) + '" alt="' + esc(r.name) + '">' : '') +
       notesCard(r) +
       (ingredients ? '<section class="card"><h2 class="card-head"><span class="dot"></span>' + esc(r.ingTitle || 'المقادير') + '</h2>' + ingredients + '</section>' : '') +
       (steps ? '<section class="card"><h2 class="card-head"><span class="dot"></span>' + esc(r.stepsTitle || 'الخطوات') + '</h2><ol class="steps">' + steps + '</ol></section>' : '') +

@@ -276,7 +276,6 @@ window.RECIPES = [
     imageNote: "صورة توضيحية من Pexels",
     groups: [
       {
-        title: "المقادير",
         items: [
           "نص كيلو صدور فراخ مخلية",
           "٣ ملاعق كبار زبادي",

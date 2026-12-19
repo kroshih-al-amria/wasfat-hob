@@ -1,4 +1,4 @@
-var CACHE = 'wasfat-hob-v7';
+var CACHE = 'wasfat-hob-v8';
 var SHELL = [
   './',
   'index.html',
@@ -9,7 +9,8 @@ var SHELL = [
   'icons/icon-192.png',
   'icons/apple-touch-icon-180.png',
   'images/basara-alhanin.jpg',
-  'images/shorba-ads.jpg'
+  'images/shorba-ads.jpg',
+  'images/sadour-farakh-mashwiya.jpg'
 ];
 
 self.addEventListener('install', function (event) {

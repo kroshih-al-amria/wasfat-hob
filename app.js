@@ -253,9 +253,9 @@
     return r.note ? '<section class="card"><p class="note">' + esc(r.note) + '</p></section>' : '';
   }
 
-  function textCard(paras) {
+  function textCard(paras, title) {
     if (!Array.isArray(paras) || !paras.length) return '';
-    return '<section class="card">' + paras.map(function (p) {
+    return '<section class="card">' + (title ? '<h2 class="card-head"><span class="dot"></span>' + esc(title) + '</h2>' : '') + paras.map(function (p) {
       return '<p class="prose">' + nl2br(p) + '</p>';
     }).join('') + '</section>';
   }
@@ -297,11 +297,12 @@
       (r.tag ? '<p class="detail-tag">' + esc(r.tag) + '</p>' : '') +
       (metaChips(r) ? metaChips(r) : '') +
       (r.image ? '<img class="detail-img" src="' + esc(r.image) + '" alt="' + esc(r.name) + '">' : '') +
+      (r.imageNote ? '<p class="img-note">' + esc(r.imageNote) + '</p>' : '') +
       notesCard(r) +
       (ingredients ? '<section class="card"><h2 class="card-head"><span class="dot"></span>' + esc(r.ingTitle || 'المقادير') + '</h2>' + ingredients + '</section>' : '') +
       (steps ? '<section class="card"><h2 class="card-head"><span class="dot"></span>' + esc(r.stepsTitle || 'الخطوات') + '</h2><ol class="steps">' + steps + '</ol></section>' : '') +
       tips +
-      textCard(r.outro) +
+      textCard(r.outro, r.outroTitle) +
       storyBlock(r) +
       actions +
       '</div>';
